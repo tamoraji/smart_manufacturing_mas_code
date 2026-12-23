@@ -153,6 +153,12 @@ class CliHitlInterface(HitlInterface):
     def prompt_user(self, message: str, options: Optional[List[str]] = None, 
                    multi_select: bool = False) -> Union[str, List[str]]:
         """Prompt user via command line interface."""
+        # --auto and --batch set HITL_AUTO: take the first option (for example "approve") without waiting
+        if os.environ.get("HITL_AUTO") == "1":
+            choice = options[0] if options else ""
+            logging.info(f"HITL auto mode: '{message}' -> '{choice}'")
+            return [choice] if multi_select and options else choice
+
         print(f"\n{message}")
         
         if options:

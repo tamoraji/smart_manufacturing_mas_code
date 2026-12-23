@@ -33,6 +33,7 @@ def main():
 
     # Auto-approve HITL if --auto or --batch
     if args.auto or args.batch:
+        args.auto = True  # --batch implies --auto
         os.environ["HITL_AUTO"] = "1"
 
     def auto_select_from_schema(csv_path: str):

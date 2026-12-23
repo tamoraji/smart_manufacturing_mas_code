@@ -1,4 +1,4 @@
 google-generativeai
 python-dotenv
-pandas
+pandas<3
 scikit-learn
